@@ -35,7 +35,6 @@
         "boot.shell_on_fail"
       ];
       consoleLogLevel = 0;
-      initrd.verbose = false;
 
       plymouth = {
         enable = false;
