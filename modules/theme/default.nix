@@ -74,4 +74,17 @@ in {
       stylixBase
     ];
   };
+
+  flake.homeModules.theme = {pkgs, ...}: {
+    imports = [
+      inputs.stylix.homeModules.stylix
+      stylixBase
+    ];
+
+    stylix.cursor = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
+      size = 24;
+    };
+  };
 }

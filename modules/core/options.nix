@@ -26,6 +26,10 @@ in {
       type = lib.types.lazyAttrsOf lib.types.unspecified;
       default = {};
     };
+    homeConfigurations = lib.mkOption {
+      type = lib.types.lazyAttrsOf lib.types.unspecified;
+      default = {};
+    };
     darwinConfigurations = lib.mkOption {
       type = lib.types.lazyAttrsOf lib.types.unspecified;
       default = {};
@@ -39,5 +43,6 @@ in {
   config.flake = {
     nixosModules.coreOptions = coreOptions;
     darwinModules.coreOptions = coreOptions;
+    homeModules.coreOptions = coreOptions;
   };
 }

@@ -6,14 +6,18 @@
   flake.homeModules.shell = {
     pkgs,
     config,
-    osConfig,
+    osConfig ? null,
     ...
   }: let
-    accent = "${osConfig.lib.stylix.colors.base0D}";
-    accent2 = "${osConfig.lib.stylix.colors.base0E}";
-    background-alt = "${osConfig.lib.stylix.colors.base01}";
-    foreground = "#${osConfig.lib.stylix.colors.base05}";
-    muted = "#${osConfig.lib.stylix.colors.base03}";
+    colors =
+      if osConfig != null && (osConfig ? lib) && (osConfig.lib ? stylix)
+      then osConfig.lib.stylix.colors
+      else config.lib.stylix.colors;
+    accent = "${colors.base0D}";
+    accent2 = "${colors.base0E}";
+    background-alt = "${colors.base01}";
+    foreground = "#${colors.base05}";
+    muted = "#${colors.base03}";
   in {
     #gtk.gtk4.theme = null;
 

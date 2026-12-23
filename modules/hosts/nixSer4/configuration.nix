@@ -76,71 +76,14 @@
     home-manager = {
       backupFileExtension = "backup";
       users.${config.var.username} = {
-        stylix.enableReleaseChecks = false;
         imports = [
-          self.homeModules.nvim
-          self.homeModules.git
-          self.homeModules.shell
-          self.homeModules.yazi
-          self.homeModules.kitty
-          self.homeModules.imv
-          self.homeModules.mime
-          self.homeModules.mpv
-          self.homeModules.zen-browser
-          self.homeModules.zed-editor
-          self.homeModules.vis
-          self.homeModules.syncthing
-          self.homeModules.zathura
-          self.homeModules.thunar
-          self.homeModules.udiskie
+          self.homeModules.linuxDesktop
         ];
 
         home = {
           username = config.var.username;
           homeDirectory = "/home/${config.var.username}";
-          stateVersion = "24.05";
-
-          packages = with pkgs; [
-            # Add any host-specific packages here if needed
-            vesktop
-            feishin
-            element-desktop
-            freefilesync
-            localsend
-            calibre
-            #hakuneko
-            kcc
-            alejandra
-            antigravity-cli
-            terraform
-            talosctl
-            talhelper
-            sops
-            age
-            omnictl
-            zip
-            unzip
-            optipng
-            pfetch
-            pandoc
-            btop
-            mosh
-            spotdl
-            deno
-            mediainfo
-            moonlight-qt
-            streamcontroller
-            peaclock
-            cbonsai
-            pipes
-            cmatrix
-            cava
-            firefox
-          ];
-
-          file.".face.icon".source = ./profile_picture.jpeg;
         };
-        programs.home-manager.enable = true;
       };
     };
 

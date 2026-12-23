@@ -1,7 +1,12 @@
 {self, ...}: {
-  flake.homeModules.git = {osConfig, ...}: let
-    username = osConfig.var.git.username;
-    email = osConfig.var.git.email;
+  flake.homeModules.git = {
+    config,
+    osConfig ? null,
+    ...
+  }: let
+    var = if osConfig != null then osConfig.var else config.var;
+    username = var.git.username;
+    email = var.git.email;
   in {
     programs.git = {
       enable = true;

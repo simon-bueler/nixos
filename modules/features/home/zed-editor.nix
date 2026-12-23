@@ -18,12 +18,10 @@
         features = {
           copilot = false;
         };
-        assistant = {
-          default_model = {
-            provider = "zed.dev";
-            model = "claude-3-5-sonnet-latest";
+        agent_servers = {
+          "antigravity-acp" = {
+            type = "registry";
           };
-          version = "2";
         };
         ui_font_size = lib.mkForce 14;
         buffer_font_size = lib.mkForce 14;
