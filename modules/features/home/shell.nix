@@ -51,7 +51,7 @@
 
       initContent = ''
         bindkey -e
-        ${pkgs.fastfetch}/bin/fastfetch -l NixOS_small -s OS:Kernel:Packages:Shell:WM:Memory:Disk
+        ${pkgs.fastfetch}/bin/fastfetch -l ${if pkgs.stdenv.isDarwin then "macos_small" else "NixOS_small"} -s OS:Kernel:Packages:Shell:WM:Memory:Disk
         zstyle ':fzf-tab:*' fzf-pad 8
       '';
 
@@ -66,11 +66,6 @@
         la = "ls -al";
         sl = "ls";
         cat = "bat";
-        wireguard-import = "nmcli connection import type wireguard file";
-        open = "${pkgs.xdg-utils}/bin/xdg-open";
-        icat = "${pkgs.kitty}/bin/kitty +kitten icat";
-        ssh = "${pkgs.kitty}/bin/kitty +kitten ssh";
-        diff = "${pkgs.kitty}/bin/kitty +kitten diff";
 
         # git aliases (system-wide shell)
         ga = "git add";
@@ -84,6 +79,12 @@
         gco = "git checkout";
         gcb = "git checkout -b";
         gbr = "git branch";
+      } // lib.optionalAttrs pkgs.stdenv.isLinux {
+        wireguard-import = "nmcli connection import type wireguard file";
+        open = "${pkgs.xdg-utils}/bin/xdg-open";
+        icat = "${pkgs.kitty}/bin/kitty +kitten icat";
+        ssh = "${pkgs.kitty}/bin/kitty +kitten ssh";
+        diff = "${pkgs.kitty}/bin/kitty +kitten diff";
       };
     };
 

@@ -10,9 +10,11 @@
     ...
   }: {
     imports = [
-      self.nixosModules.coreOptions
+      self.darwinModules.coreOptions
       inputs.nix-homebrew.darwinModules.nix-homebrew
-      self.nixosModules.theme
+      inputs.home-manager.darwinModules.home-manager
+      inputs.mac-app-util.darwinModules.default
+      self.darwinModules.theme
     ];
 
     var = {
@@ -186,7 +188,6 @@
         imports = [
           self.homeModules.git
           self.homeModules.shell
-          self.homeModules.keyring
           self.homeModules.nvim
           self.homeModules.zed-editor
         ];

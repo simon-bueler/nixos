@@ -1,13 +1,8 @@
 {
-  self,
   inputs,
   ...
-}: {
-  flake.nixosModules.theme = {pkgs, ...}: {
-    imports = [
-      inputs.stylix.nixosModules.stylix
-    ];
-
+}: let
+  stylixBase = {pkgs, ...}: {
     stylix = {
       enable = true;
       enableReleaseChecks = false;
@@ -28,12 +23,6 @@
         base0D = "A594FD";
         base0E = "cba6f7";
         base0F = "f2cdcd";
-      };
-
-      cursor = {
-        package = pkgs.bibata-cursors;
-        name = "Bibata-Modern-Ice";
-        size = 24;
       };
 
       fonts = {
@@ -64,5 +53,25 @@
       polarity = "dark";
       image = ./wallpaper.png;
     };
+  };
+in {
+  flake.nixosModules.theme = {pkgs, ...}: {
+    imports = [
+      inputs.stylix.nixosModules.stylix
+      stylixBase
+    ];
+
+    stylix.cursor = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Ice";
+      size = 24;
+    };
+  };
+
+  flake.darwinModules.theme = {
+    imports = [
+      inputs.stylix.darwinModules.stylix
+      stylixBase
+    ];
   };
 }

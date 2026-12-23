@@ -64,7 +64,7 @@ jobs:
           PR_URL=$(gh pr create \
             --title "chore(flake): update flake.lock" \
             --body "Automatisches Flake-Update. Alle Checks und NixOS-Builds waren erfolgreich." \
-            --base main \
+            --base "${{ github.event.repository.default_branch }}" \
             --head "$BRANCH")
 
           gh pr merge "$PR_URL" --squash --delete-branch

@@ -4,7 +4,7 @@
     pkgs,
     ...
   }: let
-    nvimWritableDir = "/home/${config.home.username}/.local/share/nvim-writable";
+    nvimWritableDir = "${config.home.homeDirectory}/.local/share/nvim-writable";
   in {
     programs.neovim = {
       enable = true;
