@@ -3,7 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.MbAirConfiguration = {
+  flake.darwinModules.MbAirConfiguration = {
     pkgs,
     lib,
     config,
