@@ -5,7 +5,7 @@
 }: {
   flake.darwinConfigurations.MbAir = inputs.nix-darwin.lib.darwinSystem {
     modules = [
-      self.nixosModules.MbAirConfiguration
+      self.darwinModules.MbAirConfiguration
     ];
   };
 }
