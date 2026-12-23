@@ -15,12 +15,29 @@
       ];
 
       userSettings = {
-        features = {
-          copilot = false;
+        agent = {
+          dock = "right";
+          threads_sidebar = {
+            position = "right";
+          };
+        };
+        project_panel = {
+          dock = "left";
+        };
+        outline_panel = {
+          dock = "left";
+        };
+        collaboration_panel = {
+          dock = "left";
+        };
+        git_panel = {
+          dock = "left";
         };
         agent_servers = {
-          "antigravity-acp" = {
-            type = "registry";
+          "Antigravity" = {
+            type = "custom";
+            command = lib.getExe pkgs.antigravity-cli;
+            args = ["acp" "--process-per-session"];
           };
         };
         ui_font_size = lib.mkForce 14;

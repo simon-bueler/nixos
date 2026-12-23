@@ -55,7 +55,20 @@
 
       initContent = ''
         bindkey -e
-        ${pkgs.fastfetch}/bin/fastfetch -l ${if pkgs.stdenv.isDarwin then "macos_small" else "NixOS_small"} -s OS:Kernel:Packages:Shell:WM:Memory:Disk
+        () {
+          local logo="Linux_small"
+          if [[ "''${OSTYPE:-}" == darwin* ]]; then
+            logo="macos_small"
+          elif [[ -r /etc/os-release ]]; then
+            local os_id
+            os_id="$(. /etc/os-release 2>/dev/null && printf '%s' "''${ID:-}")"
+            case "''${os_id:l}" in
+              nixos) logo="NixOS_small" ;;
+              manjaro*) logo="manjaro_small" ;;
+            esac
+          fi
+          ${pkgs.fastfetch}/bin/fastfetch -l "$logo" -s OS:Kernel:Packages:Shell:WM:Memory:Disk
+        }
         zstyle ':fzf-tab:*' fzf-pad 8
       '';
 
@@ -83,7 +96,7 @@
         gco = "git checkout";
         gcb = "git checkout -b";
         gbr = "git branch";
-      } // lib.optionalAttrs pkgs.stdenv.isLinux {
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         wireguard-import = "nmcli connection import type wireguard file";
         open = "${pkgs.xdg-utils}/bin/xdg-open";
         icat = "${pkgs.kitty}/bin/kitty +kitten icat";

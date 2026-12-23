@@ -1,6 +1,7 @@
 {self, ...}: {
   flake.homeModules.linuxDesktop = {pkgs, ...}: {
     stylix.enableReleaseChecks = false;
+    stylix.targets.river.enable = false;
 
     imports = [
       self.homeModules.nvim

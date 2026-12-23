@@ -41,7 +41,7 @@
     lib,
     ...
   }: {
-    packages = lib.optionalAttrs pkgs.stdenv.isLinux {
+    packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       myNoctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
         inherit pkgs; # THIS PART IS VERY IMPORTAINT, I FORGOT IT IN THE VIDEO!!!
         settings = builtins.fromTOML (builtins.readFile ./noctalia.toml);

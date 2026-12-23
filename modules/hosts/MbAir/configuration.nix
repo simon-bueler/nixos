@@ -66,6 +66,7 @@
     system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
     system.stateVersion = 6;
     nixpkgs.hostPlatform = "aarch64-darwin";
+    nixpkgs.config.allowUnfree = true;
 
     nix-homebrew = {
       enable = true;
@@ -185,6 +186,7 @@
       ];
       users.${config.var.username} = {osConfig, ...}: {
         stylix.enableReleaseChecks = false;
+        stylix.targets.river.enable = false;
         imports = [
           self.homeModules.git
           self.homeModules.shell

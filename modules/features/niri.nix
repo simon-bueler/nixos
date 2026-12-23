@@ -132,7 +132,7 @@ in {
     self',
     ...
   }: {
-    packages = lib.optionalAttrs pkgs.stdenv.isLinux {
+    packages = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       myNiri = inputs.wrapper-modules.wrappers.niri.wrap {
         inherit pkgs; # THIS PART IS VERY IMPORTAINT, I FORGOT IT IN THE VIDEO!!!
         settings = mkNiriSettings {
