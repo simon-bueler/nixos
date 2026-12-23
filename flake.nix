@@ -45,8 +45,6 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
   };
 
   outputs = inputs:

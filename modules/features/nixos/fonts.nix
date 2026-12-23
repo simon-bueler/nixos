@@ -1,8 +1,4 @@
-{
-  self,
-  inputs,
-  ...
-}: {
+{...}: {
   flake.nixosModules.fonts = {pkgs, ...}: {
     fonts = {
       packages = with pkgs; [
@@ -20,10 +16,10 @@
         noto-fonts-cjk-sans
         noto-fonts-color-emoji
         nerd-fonts.fira-code
+        nerd-fonts.jetbrains-mono
         nerd-fonts.meslo-lg
         openmoji-color
         twemoji-color-font
-        inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-pro-nerd
       ];
 
       enableDefaultPackages = false;
@@ -31,8 +27,8 @@
       fontconfig = {
         defaultFonts = {
           monospace = ["FiraCode Nerd Font Mono" "Noto Color Emoji"];
-          sansSerif = ["SFProDisplay Nerd Font" "Noto Color Emoji"];
-          serif = ["SFProDisplay Nerd Font" "Noto Color Emoji"];
+          sansSerif = ["JetBrainsMono Nerd Font" "Noto Color Emoji"];
+          serif = ["JetBrainsMono Nerd Font" "Noto Color Emoji"];
           emoji = ["Noto Color Emoji"];
         };
       };
