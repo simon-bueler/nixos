@@ -1,0 +1,70 @@
+name: Update & Auto-Merge Flake
+
+on:
+  schedule:
+    # Läuft jeden Sonntag um 04:00 Uhr UTC
+    - cron: '0 4 * * 0'
+  workflow_dispatch: # Ermöglicht manuelles Auslösen im Actions-Tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Update flake.lock
+        run: nix flake update
+
+      - name: Check for changes
+        id: git-check
+        run: |
+          if git diff --quiet flake.lock; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run nix flake check
+        if: steps.git-check.outputs.changed == 'true'
+        run: nix flake check
+
+      - name: Build all NixOS configurations
+        if: steps.git-check.outputs.changed == 'true'
+        run: |
+          HOSTS=$(nix eval --json .#nixosConfigurations --apply 'builtins.attrNames' | jq -r '.[]')
+          for host in $HOSTS; do
+            echo "Building NixOS configuration: $host"
+            nix build ".#nixosConfigurations.${host}.config.system.build.toplevel" --no-link
+          done
+
+      - name: Create and Merge PR
+        if: steps.git-check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="flake-update-$(date +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add flake.lock
+          git commit -m "chore(flake): update flake.lock"
+          git push origin "$BRANCH"
+
+          PR_URL=$(gh pr create \
+            --title "chore(flake): update flake.lock" \
+            --body "Automatisches Flake-Update. Alle Checks und NixOS-Builds waren erfolgreich." \
+            --base main \
+            --head "$BRANCH")
+
+          gh pr merge "$PR_URL" --squash --delete-branch
